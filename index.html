@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mapas Geográficos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+</head>
+<body>
+
+    <!-- Header Superior con Logos y Título -->
+    <header id="top-header">
+        <!-- Lado Izquierdo: Botón de Menú y Logo 1 -->
+        <div class="header-left">
+            <button id="toggle-sidebar-btn" onclick="toggleSidebar()" title="Mostrar/Ocultar Menú">☰</button>
+            <img src="img/Logo1.png" alt="Logo Protección Civil" class="logo-header">
+        </div>
+
+        <!-- Centro: Título -->
+        <div class="header-center">
+            <h1>MAPAS GEOGRÁFICOS - MUNICIPIO ROSARIO DE PERIJÁ</h1>
+        </div>
+
+        <!-- Lado Derecho: Logo 2 -->
+        <div class="header-right">
+            <img src="img/Logo2.png" alt="Logo Mesa Técnica" class="logo-header">
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <div id="main-wrapper">
+        <!-- Sidebar menu (Inicia oculto con la clase sidebar-collapsed) -->
+        <div id="sidebar" class="sidebar-collapsed">
+            <h2>Capas Temáticas</h2>
+            <div id="menu-list"></div>
+        </div>
+
+        <!-- Map area -->
+        <div id="map-container">
+            <div id="top-bar">Rosario de Perijá, Estado Zulia, Venezuela</div>
+            <div id="map"></div>
+            
+            <!-- Panel de Leyenda (Flotante) -->
+            <div id="legend" class="floating-panel" style="bottom: 30px; right: 20px;">
+                <div class="panel-header" id="legend-header">
+                    <h4 id="legend-title">Leyenda</h4>
+                    <button class="btn-minimize" onclick="toggleMinimize('legend')">_</button>
+                </div>
+                <div id="legend-body" class="panel-content"></div>
+            </div>
+            
+            <!-- Panel de Calibración (Flotante) -->
+            <div id="calibration-panel" class="floating-panel" style="top: 80px; left: 20px;">
+                <div class="panel-header" id="calibration-header">
+                    <b style="color: #000000; font-size: 14px;">🛠️ Calibración de Imagen</b>
+                    <button class="btn-minimize" onclick="toggleMinimize('calibration-panel')">_</button>
+                </div>
+                <div class="panel-content">
+                    <p style="margin: 5px 0 10px; color: #000000; font-size: 11px; font-weight: bold;">Ajusta los sliders o escribe el número exacto para la capa seleccionada. Los datos se guardan automáticamente.</p>
+                    
+                    <div class="control-group">
+                        <label>Norte (N):</label>
+                        <div class="input-row">
+                            <input type="range" id="cN" min="10.00" max="10.60" step="0.001" value="10.42">
+                            <input type="number" id="num-n" min="10.00" max="10.60" step="0.001" value="10.42">
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Sur (S):</label>
+                        <div class="input-row">
+                            <input type="range" id="cS" min="10.00" max="10.60" step="0.001" value="10.20">
+                            <input type="number" id="num-s" min="10.00" max="10.60" step="0.001" value="10.20">
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Este (E):</label>
+                        <div class="input-row">
+                            <input type="range" id="cE" min="-72.60" max="-72.00" step="0.001" value="-72.25">
+                            <input type="number" id="num-e" min="-72.60" max="-72.00" step="0.001" value="-72.25">
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Oeste (W):</label>
+                        <div class="input-row">
+                            <input type="range" id="cW" min="-72.60" max="-72.00" step="0.001" value="-72.42">
+                            <input type="number" id="num-w" min="-72.60" max="-72.00" step="0.001" value="-72.42">
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 15px; border-top: 1px solid #cbd5e1; padding-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+                        <button id="btn-copy" style="padding: 8px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">📋 Copiar Bounds</button>
+                        <button id="btn-reset" style="padding: 6px; background: #ef4444; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">🔄 Restablecer Capa Actual</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js.js"></script>
+
+    <!-- Cargar API de Google Maps con tu clave -->
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBSTqPCUxceE3T19Z1QxQuMjNz6G1YgtNM&callback=initMap">
+    </script>
+
+</body>
+</html>
