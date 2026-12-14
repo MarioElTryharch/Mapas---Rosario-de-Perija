@@ -202,7 +202,15 @@ function saveBounds(layerId, bounds) {
 }
 
 function initMap() {
-    loadAllSavedBounds();
+    // ============================================================
+    // FORZAR CALIBRACIÓN FIJA: Sobrescribe lo guardado en el navegador
+    // ============================================================
+    layers.forEach(layer => {
+        // Eliminar cualquier dato guardado previamente en el navegador
+        localStorage.removeItem(`bounds_${layer.id}`);
+        // Asignar los valores por defecto (los que tú especificaste)
+        layer.bounds = { ...defaultBoundsMap[layer.id] };
+    });
 
     const center = { lat: 10.325, lng: -72.315 };
 
@@ -411,17 +419,12 @@ function toggleMinimize(panelId) {
     panel.classList.toggle('panel-minimized');
 }
 
-// ============================================================
-// 3. FUNCIÓN PARA ARRASTRAR (SOPORTA RATÓN Y PANTALLAS TÁCTILES)
-// ============================================================
 function makeDraggable(elmnt, header) {
     let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
     let isDragging = false;
 
     if (header) {
-        // Eventos de ratón
         header.addEventListener('mousedown', dragMouseDown);
-        // Eventos táctiles
         header.addEventListener('touchstart', dragTouchStart, { passive: false });
     } else {
         elmnt.addEventListener('mousedown', dragMouseDown);
@@ -441,7 +444,6 @@ function makeDraggable(elmnt, header) {
 
     function dragTouchStart(e) {
         if (e.touches.length === 1) {
-            // e.preventDefault(); // Evita que el navegador haga scroll
             const touch = e.touches[0];
             pos3 = touch.clientX;
             pos4 = touch.clientY;
@@ -470,7 +472,7 @@ function makeDraggable(elmnt, header) {
 
     function elementDragTouch(e) {
         if (!isDragging || e.touches.length !== 1) return;
-        e.preventDefault(); // Crucial para evitar que la pantalla haga scroll
+        e.preventDefault(); 
         
         const touch = e.touches[0];
         pos1 = pos3 - touch.clientX;
