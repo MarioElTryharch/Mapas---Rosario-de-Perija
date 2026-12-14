@@ -411,13 +411,21 @@ function toggleMinimize(panelId) {
     panel.classList.toggle('panel-minimized');
 }
 
+// ============================================================
+// 3. FUNCIÓN PARA ARRASTRAR (SOPORTA RATÓN Y PANTALLAS TÁCTILES)
+// ============================================================
 function makeDraggable(elmnt, header) {
     let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
-    
+    let isDragging = false;
+
     if (header) {
-        header.onmousedown = dragMouseDown;
+        // Eventos de ratón
+        header.addEventListener('mousedown', dragMouseDown);
+        // Eventos táctiles
+        header.addEventListener('touchstart', dragTouchStart, { passive: false });
     } else {
-        elmnt.onmousedown = dragMouseDown;
+        elmnt.addEventListener('mousedown', dragMouseDown);
+        elmnt.addEventListener('touchstart', dragTouchStart, { passive: false });
     }
 
     function dragMouseDown(e) {
@@ -425,13 +433,30 @@ function makeDraggable(elmnt, header) {
         e.preventDefault();
         pos3 = e.clientX;
         pos4 = e.clientY;
-        document.onmouseup = closeDragElement;
-        document.onmousemove = elementDrag;
+        isDragging = true;
+        
+        document.addEventListener('mouseup', closeDragElement);
+        document.addEventListener('mousemove', elementDrag);
+    }
+
+    function dragTouchStart(e) {
+        if (e.touches.length === 1) {
+            // e.preventDefault(); // Evita que el navegador haga scroll
+            const touch = e.touches[0];
+            pos3 = touch.clientX;
+            pos4 = touch.clientY;
+            isDragging = true;
+            
+            document.addEventListener('touchend', closeDragElement);
+            document.addEventListener('touchmove', elementDragTouch, { passive: false });
+        }
     }
 
     function elementDrag(e) {
+        if (!isDragging) return;
         e = e || window.event;
         e.preventDefault();
+        
         pos1 = pos3 - e.clientX;
         pos2 = pos4 - e.clientY;
         pos3 = e.clientX;
@@ -443,9 +468,28 @@ function makeDraggable(elmnt, header) {
         elmnt.style.right = 'auto';
     }
 
+    function elementDragTouch(e) {
+        if (!isDragging || e.touches.length !== 1) return;
+        e.preventDefault(); // Crucial para evitar que la pantalla haga scroll
+        
+        const touch = e.touches[0];
+        pos1 = pos3 - touch.clientX;
+        pos2 = pos4 - touch.clientY;
+        pos3 = touch.clientX;
+        pos4 = touch.clientY;
+        
+        elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+        elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+        elmnt.style.bottom = 'auto'; 
+        elmnt.style.right = 'auto';
+    }
+
     function closeDragElement() {
-        document.onmouseup = null;
-        document.onmousemove = null;
+        isDragging = false;
+        document.removeEventListener('mouseup', closeDragElement);
+        document.removeEventListener('mousemove', elementDrag);
+        document.removeEventListener('touchend', closeDragElement);
+        document.removeEventListener('touchmove', elementDragTouch);
     }
 }
 
