@@ -2,17 +2,17 @@
 // 1. DEFINIR SUBPÁGINAS Y LEYENDAS
 // ============================================================
 const defaultBoundsMap = {
-    suelos: { north: 10.42, south: 10.20, east: -72.25, west: -72.42 },
-    limites: { north: 10.45, south: 10.10, east: -72.15, west: -72.65 },
-    aptitud: { north: 10.45, south: 10.10, east: -72.15, west: -72.65 },
-    inundacion: { north: 10.45, south: 10.10, east: -72.15, west: -72.65 },
-    vegetacion: { north: 10.45, south: 10.10, east: -72.15, west: -72.65 },
-    deforestacion: { north: 10.45, south: 10.10, east: -72.15, west: -72.65 },
-    canadas: { north: 10.45, south: 10.10, east: -72.15, west: -72.65 },
-    agua: { north: 10.45, south: 10.10, east: -72.15, west: -72.65 },
-    educacion: { north: 10.45, south: 10.10, east: -72.15, west: -72.65 },
-    salud: { north: 10.45, south: 10.10, east: -72.15, west: -72.65 },
-    tenencia: { north: 10.45, south: 10.10, east: -72.15, west: -72.65 }
+    suelos: { north: 10.349, south: 10.288, east: -72.279, west: -72.402 },
+    limites: { north: 10.355, south: 10.283, east: -72.273, west: -72.406 },
+    aptitud: { north: 10.355, south: 10.283, east: -72.273, west: -72.406 },
+    inundacion: { north: 10.355, south: 10.283, east: -72.273, west: -72.406 },
+    vegetacion: { north: 10.355, south: 10.283, east: -72.273, west: -72.406 },
+    deforestacion: { north: 10.355, south: 10.283, east: -72.273, west: -72.406 },
+    canadas: { north: 10.355, south: 10.283, east: -72.273, west: -72.406 },
+    agua: { north: 10.355, south: 10.283, east: -72.273, west: -72.406 },
+    educacion: { north: 10.355, south: 10.283, east: -72.273, west: -72.406 },
+    salud: { north: 10.355, south: 10.283, east: -72.273, west: -72.406 },
+    tenencia: { north: 10.355, south: 10.283, east: -72.273, west: -72.406 }
 };
 
 const layers = [
