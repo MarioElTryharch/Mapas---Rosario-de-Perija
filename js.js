@@ -202,13 +202,9 @@ function saveBounds(layerId, bounds) {
 }
 
 function initMap() {
-    // ============================================================
-    // FORZAR CALIBRACIÓN FIJA: Sobrescribe lo guardado en el navegador
-    // ============================================================
+    // FORZAR CALIBRACIÓN FIJA
     layers.forEach(layer => {
-        // Eliminar cualquier dato guardado previamente en el navegador
         localStorage.removeItem(`bounds_${layer.id}`);
-        // Asignar los valores por defecto (los que tú especificaste)
         layer.bounds = { ...defaultBoundsMap[layer.id] };
     });
 
@@ -494,5 +490,16 @@ function makeDraggable(elmnt, header) {
         document.removeEventListener('touchmove', elementDragTouch);
     }
 }
+
+// ============================================================
+// 4. INICIALIZAR FECHA EN EL FOOTER
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const dateEl = document.getElementById('footer-date');
+    if (dateEl) {
+        const now = new Date();
+        dateEl.textContent = now.getFullYear();
+    }
+});
 
 window.initMap = initMap;
