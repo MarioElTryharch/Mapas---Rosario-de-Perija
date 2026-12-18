@@ -288,7 +288,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction
     flex-shrink: 0;
     z-index: 1500;
     line-height: 1.30;
-    height: 20px;        /* o el valor que quieras */
+    height: 35px;        /* o el valor que quieras */
 overflow: hidden;    /* opcional, para que no desborde */
 }
 
