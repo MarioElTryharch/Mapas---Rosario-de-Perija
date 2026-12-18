@@ -287,7 +287,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction
     color: #000000;
     flex-shrink: 0;
     z-index: 1500;
-    line-height: 1.35;
+    line-height: 1.40;
     height: 40px;        /* o el valor que quieras */
 overflow: hidden;    /* opcional, para que no desborde */
 }
@@ -313,7 +313,7 @@ overflow: hidden;    /* opcional, para que no desborde */
 }
 
 .footer-title {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: bold;
     text-transform: uppercase;
     color: #000000;
@@ -322,7 +322,7 @@ overflow: hidden;    /* opcional, para que no desborde */
 }
 
 .footer-text {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: bold;
     color: #000000;
     line-height: 1.1;
