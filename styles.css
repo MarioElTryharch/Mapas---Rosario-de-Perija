@@ -278,23 +278,23 @@ body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction
 }
 
 /* ============================================================
-   FOOTER HORIZONTAL COMPACTO (ESTILO PLANO)
+   FOOTER HORIZONTAL ULTRA COMPACTO (ESTILO PLANO)
    ============================================================ */
 #map-footer {
     background-color: #ffffff;
     border-top: 1px solid #000000;
-    padding: 3px 12px;
+    padding: 2px 10px;
     color: #000000;
     flex-shrink: 0;
     z-index: 1500;
-    line-height: 1.1;
+    line-height: 1.05;
 }
 
 .footer-row-line {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 12px;
+    gap: 8px;
     flex-wrap: nowrap;
 }
 
@@ -302,7 +302,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction
     flex: 1;
     text-align: center;
     border-right: 1px solid #cbd5e1;
-    padding-right: 8px;
+    padding-right: 6px;
 }
 
 .footer-block:last-child {
@@ -311,19 +311,19 @@ body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction
 }
 
 .footer-title {
-    font-size: 9px;
+    font-size: 8px;
     font-weight: bold;
     text-transform: uppercase;
     color: #000000;
-    margin-bottom: 1px;
-    letter-spacing: 0.3px;
+    margin-bottom: 0px;
+    letter-spacing: 0.2px;
 }
 
 .footer-text {
-    font-size: 8px;
+    font-size: 7px;
     font-weight: bold;
     color: #000000;
-    line-height: 1.15;
+    line-height: 1.1;
     text-transform: uppercase;
 }
 
@@ -356,15 +356,15 @@ body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction
     /* Footer responsive en tablet */
     .footer-row-line {
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 4px;
     }
     .footer-block {
         flex: 1 1 45%;
         border-right: none;
         padding-right: 0;
     }
-    .footer-title { font-size: 8px; }
-    .footer-text { font-size: 7px; }
+    .footer-title { font-size: 7px; }
+    .footer-text { font-size: 6px; }
 }
 
 @media screen and (max-width: 480px) {
@@ -381,16 +381,16 @@ body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction
     /* Footer responsive en móvil */
     .footer-row-line {
         flex-direction: column;
-        gap: 3px;
+        gap: 2px;
     }
     .footer-block {
         flex: 1 1 100%;
         text-align: left;
     }
     .footer-title, .footer-text {
-        font-size: 7px;
+        font-size: 6px;
     }
     #map-footer {
-        padding: 2px 8px;
+        padding: 2px 6px;
     }
 }
