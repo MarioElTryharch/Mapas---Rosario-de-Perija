@@ -492,7 +492,7 @@ function makeDraggable(elmnt, header) {
 }
 
 // ============================================================
-// 4. INICIALIZAR FECHA EN EL FOOTER
+// 3. INICIALIZAR FECHA EN EL FOOTER
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
     const dateEl = document.getElementById('footer-date');
