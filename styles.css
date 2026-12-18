@@ -311,7 +311,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction
 }
 
 .footer-title {
-    font-size: 10px;
+    font-size: 15px;
     font-weight: bold;
     text-transform: uppercase;
     color: #000000;
@@ -320,7 +320,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction
 }
 
 .footer-text {
-    font-size: 7px;
+    font-size: 15px;
     font-weight: bold;
     color: #000000;
     line-height: 1.1;
