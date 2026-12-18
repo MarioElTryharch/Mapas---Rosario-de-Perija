@@ -11,18 +11,13 @@
 
     <!-- Header Superior con Logos y Título -->
     <header id="top-header">
-        <!-- Lado Izquierdo: Botón de Menú y Logo 1 -->
         <div class="header-left">
             <button id="toggle-sidebar-btn" onclick="toggleSidebar()" title="Mostrar/Ocultar Menú">☰</button>
             <img src="img/Logo1.png" alt="Logo Protección Civil" class="logo-header">
         </div>
-
-        <!-- Centro: Título -->
         <div class="header-center">
             <h1>MAPAS GEOGRÁFICOS - MUNICIPIO ROSARIO DE PERIJÁ</h1>
         </div>
-
-        <!-- Lado Derecho: Logo 2 -->
         <div class="header-right">
             <img src="img/Logo2.png" alt="Logo Mesa Técnica" class="logo-header">
         </div>
@@ -30,7 +25,7 @@
 
     <!-- Contenedor Principal -->
     <div id="main-wrapper">
-        <!-- Sidebar menu (Inicia oculto con la clase sidebar-collapsed) -->
+        <!-- Sidebar menu -->
         <div id="sidebar" class="sidebar-collapsed">
             <h2>Capas Temáticas</h2>
             <div id="menu-list"></div>
@@ -41,7 +36,7 @@
             <div id="top-bar">Rosario de Perijá, Estado Zulia, Venezuela</div>
             <div id="map"></div>
             
-            <!-- Panel de Leyenda (Flotante) -->
+            <!-- Panel de Leyenda -->
             <div id="legend" class="floating-panel" style="bottom: 30px; right: 20px;">
                 <div class="panel-header" id="legend-header">
                     <h4 id="legend-title">Leyenda</h4>
@@ -50,7 +45,7 @@
                 <div id="legend-body" class="panel-content"></div>
             </div>
             
-            <!-- Panel de Calibración (Flotante) -->
+            <!-- Panel de Calibración -->
             <div id="calibration-panel" class="floating-panel" style="top: 80px; left: 20px;">
                 <div class="panel-header" id="calibration-header">
                     <b style="color: #000000; font-size: 14px;">🛠️ Calibración de Imagen</b>
@@ -100,33 +95,28 @@
         </div>
     </div>
 
-    <!-- Footer tipo Plano Cartográfico -->
+    <!-- Footer Horizontal tipo Plano Cartográfico -->
     <footer id="map-footer">
-        <div class="footer-grid">
-            <!-- Columna 1: Datos del Plano -->
-            <div class="footer-box">
-                <h3>DATOS DEL PLANO</h3>
-                <div class="footer-row"><span class="label">Proyecto:</span><span class="value">Mapas Geográficos Temáticos</span></div>
-                <div class="footer-row"><span class="label">Municipio:</span><span class="value">Rosario de Perijá, Edo. Zulia</span></div>
-                <div class="footer-row"><span class="label">Escala:</span><span class="value">Variable (Google Maps API)</span></div>
-                <div class="footer-row"><span class="label">Proyección:</span><span class="value">WGS 84 / Web Mercator</span></div>
+        <div class="footer-row-line">
+            <!-- Bloque 1 -->
+            <div class="footer-block">
+                <div class="footer-title">DATOS DEL PLANO</div>
+                <div class="footer-text">PROYECTO: MAPAS GEOGRÁFICOS TEMÁTICOS</div>
+                <div class="footer-text">MUNICIPIO: ROSARIO DE PERIJÁ, EDO. ZULIA - VENEZUELA</div>
             </div>
-
-            <!-- Columna 2: Elaborado por -->
-            <div class="footer-box">
-                <h3>ELABORADO POR</h3>
-                <div class="footer-row"><span class="label">Dibujante / Programador:</span><span class="value">ING. MARIO RAMOS</span></div>
-                <div class="footer-row"><span class="label">Cargo:</span><span class="value">Coordinador de la Sala Situacional</span></div>
-                <div class="footer-row"><span class="label">Institución:</span><span class="value">Mesa Técnica - Rosario de Perijá</span></div>
+            <!-- Bloque 2 -->
+            <div class="footer-block">
+                <div class="footer-title">ELABORADO POR</div>
+                <div class="footer-text">DIBUJANTE / PROGRAMADOR: ING. MARIO RAMOS</div>
+                <div class="footer-text">CARGO: COORDINADOR DE LA SALA SITUACIONAL</div>
+                <div class="footer-text">INSTITUCIÓN: MESA TÉCNICA - ROSARIO DE PERIJÁ</div>
             </div>
-
-            <!-- Columna 3: Ubicación / Coordenadas -->
-            <div class="footer-box">
-                <h3>UBICACIÓN</h3>
-                <div class="footer-row"><span class="label">Latitud:</span><span class="value">10° 19' 30" N</span></div>
-                <div class="footer-row"><span class="label">Longitud:</span><span class="value">72° 18' 54" O</span></div>
-                <div class="footer-row"><span class="label">Estado:</span><span class="value">Zulia - Venezuela</span></div>
-                <div class="footer-row"><span class="label">Fecha:</span><span class="value" id="footer-date">2025</span></div>
+            <!-- Bloque 3 -->
+            <div class="footer-block">
+                <div class="footer-title">UBICACIÓN</div>
+                <div class="footer-text">LATITUD: 10° 19' 30" N</div>
+                <div class="footer-text">LONGITUD: 72° 18' 54" O</div>
+                <div class="footer-text">FECHA DE ELABORACIÓN: <span id="footer-date">2026</span></div>
             </div>
         </div>
     </footer>
